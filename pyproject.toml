@@ -1,6 +1,6 @@
 [project]
 name = "rag-chatbot"
 version = "0.1.0"
-description = "A simple, local RAG chatbot built step by step"
+description = "A simple local RAG chatbot"
 requires-python = ">=3.12"
 dependencies = []
