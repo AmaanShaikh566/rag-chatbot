@@ -21,4 +21,21 @@ ollama pull qwen2:7b
 ollama pull nomic-embed-text
 ```
 
-Put the documents you want to chat with in `data/`.
+## Usage
+
+Put the documents you want to chat with (`.md` or `.txt`) in `data/`, then build the index:
+
+```bash
+uv run build_index.py
+```
+
+This splits every document into chunks, embeds them with `nomic-embed-text` and saves the result in `index/`. Run it again whenever the documents change.
+
+## Project layout
+
+| File | What it does |
+|---|---|
+| `loader.py` | Loads documents from `data/` and splits them into chunks |
+| `embedder.py` | Turns text into embedding vectors with Ollama |
+| `vector_store.py` | Saves and loads the index (`index/embeddings.npy` + `index/chunks.json`) |
+| `build_index.py` | Runs the whole indexing pipeline |
