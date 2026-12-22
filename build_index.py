@@ -12,7 +12,7 @@ DATA_DIR = "data"
 def build_index() -> None:
     documents = load_documents(DATA_DIR)
     if not documents:
-        print(f"No .md or .txt files found in {DATA_DIR}/")
+        print(f"No usable .md, .txt or .pdf files found in {DATA_DIR}/")
         return
 
     chunks = []

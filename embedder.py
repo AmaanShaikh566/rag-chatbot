@@ -11,10 +11,17 @@ EMBEDDING_MODEL = "nomic-embed-text"
 DOCUMENT_PREFIX = "search_document: "
 QUERY_PREFIX = "search_query: "
 
+# Ollama can fail when it gets too many texts in one request.
+BATCH_SIZE = 32
+
 
 def embed_documents(texts: list[str]) -> np.ndarray:
     """Embed many document chunks. Returns a matrix: one row per text."""
-    return _embed([DOCUMENT_PREFIX + text for text in texts])
+    batches = [
+        _embed([DOCUMENT_PREFIX + text for text in texts[start : start + BATCH_SIZE]])
+        for start in range(0, len(texts), BATCH_SIZE)
+    ]
+    return np.vstack(batches)
 
 
 def embed_query(question: str) -> np.ndarray:

@@ -15,3 +15,7 @@ wheels/
 
 # Vector index we build from data/ (can always be rebuilt)
 index/
+
+# Your own documents stay on your machine; only the sample is shared
+data/*
+!data/handbook.md

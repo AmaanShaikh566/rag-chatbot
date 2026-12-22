@@ -23,13 +23,17 @@ ollama pull nomic-embed-text
 
 ## Usage
 
-Put the documents you want to chat with (`.md` or `.txt`) in `data/`, then build the index:
+Put the documents you want to chat with (`.pdf`, `.md` or `.txt`) in `data/`, then build the index:
 
 ```bash
 uv run build_index.py
 ```
 
 This splits every document into chunks, embeds them with `nomic-embed-text` and saves the result in `index/`. Run it again whenever the documents change.
+
+Scanned PDFs (pictures of pages) and PDFs that need a password are skipped with a warning.
+
+Git ignores everything in `data/` except the sample handbook, so your own documents are not committed.
 
 Then start chatting:
 
