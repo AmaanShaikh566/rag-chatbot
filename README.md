@@ -31,11 +31,20 @@ uv run build_index.py
 
 This splits every document into chunks, embeds them with `nomic-embed-text` and saves the result in `index/`. Run it again whenever the documents change.
 
+To see which chunks best match a question:
+
+```bash
+uv run search.py "How many days of leave do I get?"
+```
+
+Ollama must be running for both commands.
+
 ## Project layout
 
 | File | What it does |
 |---|---|
 | `loader.py` | Loads documents from `data/` and splits them into chunks |
 | `embedder.py` | Turns text into embedding vectors with Ollama |
-| `vector_store.py` | Saves and loads the index (`index/embeddings.npy` + `index/chunks.json`) |
+| `vector_store.py` | Saves, loads and searches the index (`index/embeddings.npy` + `index/chunks.json`) |
 | `build_index.py` | Runs the whole indexing pipeline |
+| `search.py` | Finds the chunks closest to a question |

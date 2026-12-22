@@ -1,4 +1,4 @@
-"""Save and load the index: chunk vectors plus the chunks they came from.
+"""Save, load and search the index: chunk vectors plus their chunks.
 
 All storage lives in this file, so it can be swapped for a vector
 database (for example Pinecone) later without touching the rest.
@@ -9,7 +9,7 @@ index/
 """
 
 import json
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +19,12 @@ from loader import Chunk
 INDEX_DIR = Path("index")
 EMBEDDINGS_FILE = INDEX_DIR / "embeddings.npy"
 CHUNKS_FILE = INDEX_DIR / "chunks.json"
+
+
+@dataclass
+class SearchResult:
+    chunk: Chunk
+    score: float  # cosine similarity: higher means closer in meaning
 
 
 def save_index(chunks: list[Chunk], embeddings: np.ndarray) -> None:
@@ -44,3 +50,18 @@ def load_index() -> tuple[list[Chunk], np.ndarray]:
         Chunk(**item) for item in json.loads(CHUNKS_FILE.read_text(encoding="utf-8"))
     ]
     return chunks, embeddings
+
+
+def search_index(
+    query_vector: np.ndarray,
+    chunks: list[Chunk],
+    embeddings: np.ndarray,
+    top_k: int = 3,
+) -> list[SearchResult]:
+    """Return the `top_k` chunks closest to the query, best match first."""
+    # Cosine similarity: dot product divided by the lengths of both vectors.
+    lengths = np.linalg.norm(embeddings, axis=1) * np.linalg.norm(query_vector)
+    scores = embeddings @ query_vector / lengths
+
+    best_rows = np.argsort(scores)[::-1][:top_k]
+    return [SearchResult(chunks[row], float(scores[row])) for row in best_rows]

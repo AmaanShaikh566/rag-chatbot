@@ -1,5 +1,7 @@
 """Read every document in data/, chunk it, embed it and save the index."""
 
+import sys
+
 from embedder import embed_documents
 from loader import load_documents, split_into_chunks
 from vector_store import save_index
@@ -27,4 +29,7 @@ def build_index() -> None:
 
 
 if __name__ == "__main__":
-    build_index()
+    try:
+        build_index()
+    except ConnectionError as error:
+        sys.exit(str(error))  # Ollama isn't running
