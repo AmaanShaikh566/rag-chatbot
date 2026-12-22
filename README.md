@@ -31,13 +31,29 @@ uv run build_index.py
 
 This splits every document into chunks, embeds them with `nomic-embed-text` and saves the result in `index/`. Run it again whenever the documents change.
 
-To see which chunks best match a question:
+Then start chatting:
+
+```bash
+uv run chat.py
+```
+
+```
+You: How many days of leave do full-time staff get?
+Bot: Full-time staff get 20 days of paid leave per year.
+
+You: And part-time?
+Bot: Part-time staff get leave in proportion to the hours they work.
+```
+
+Answers come only from your documents. If they don't contain the answer, the bot says it doesn't know. Type `exit` to quit.
+
+To see which chunks best match a question, without generating an answer:
 
 ```bash
 uv run search.py "How many days of leave do I get?"
 ```
 
-Ollama must be running for both commands.
+Ollama must be running for all of these commands.
 
 ## Project layout
 
@@ -48,3 +64,5 @@ Ollama must be running for both commands.
 | `vector_store.py` | Saves, loads and searches the index (`index/embeddings.npy` + `index/chunks.json`) |
 | `build_index.py` | Runs the whole indexing pipeline |
 | `search.py` | Finds the chunks closest to a question |
+| `generator.py` | Writes the answer from those chunks with `qwen2:7b` |
+| `chat.py` | The chat loop in the terminal |
